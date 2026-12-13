@@ -1,0 +1,282 @@
+[
+ {
+  "file": "Army Design Methodology",
+  "ko": "육군 디자인 방법론(ADM)",
+  "aliases": [
+   "ADM",
+   "Army design methodology",
+   "디자인 방법론"
+  ]
+ },
+ {
+  "file": "Campaign",
+  "ko": "전역",
+  "aliases": [
+   "campaign",
+   "campaigning",
+   "전역",
+   "JCP"
+  ]
+ },
+ {
+  "file": "Center of Gravity",
+  "ko": "중심",
+  "aliases": [
+   "center of gravity",
+   "COG",
+   "중심",
+   "Schwerpunkt"
+  ]
+ },
+ {
+  "file": "Combat Power",
+  "ko": "전투력",
+  "aliases": [
+   "전투력",
+   "combat power"
+  ]
+ },
+ {
+  "file": "Commanders Intent",
+  "ko": "지휘관 의도",
+  "aliases": [
+   "commander's intent",
+   "commanders intent",
+   "지휘관 의도"
+  ]
+ },
+ {
+  "file": "Convergence",
+  "ko": "수렴",
+  "aliases": [
+   "convergence",
+   "수렴"
+  ]
+ },
+ {
+  "file": "Current Operations",
+  "ko": "현행작전(CUOPS)",
+  "aliases": [
+   "CUOPS",
+   "current operations integrating cell",
+   "COIC",
+   "현행작전",
+   "현행작전실",
+   "현행작전통합반"
+  ]
+ },
+ {
+  "file": "Defeat Mechanism",
+  "ko": "격퇴 메커니즘",
+  "aliases": [
+   "defeat mechanism",
+   "격퇴 메커니즘"
+  ]
+ },
+ {
+  "file": "Defense",
+  "ko": "방어(방어작전)",
+  "aliases": [
+   "defense",
+   "defensive operation",
+   "방어",
+   "방어작전"
+  ]
+ },
+ {
+  "file": "Force",
+  "ko": "전력·부대(force)",
+  "aliases": [
+   "force",
+   "forces",
+   "전력"
+  ]
+ },
+ {
+  "file": "Force Ratio",
+  "ko": "전투력 비율(force ratio)",
+  "aliases": [
+   "force ratio",
+   "상대전투력 비율"
+  ]
+ },
+ {
+  "file": "Formation",
+  "ko": "대형·제대(formation)",
+  "aliases": [
+   "formation"
+  ]
+ },
+ {
+  "file": "Future Operations",
+  "ko": "장차작전(FUOPS)",
+  "aliases": [
+   "FUOPS",
+   "future operations cell",
+   "장차작전",
+   "장차작전실"
+  ]
+ },
+ {
+  "file": "Initiative",
+  "ko": "주도권",
+  "aliases": [
+   "initiative",
+   "operational initiative",
+   "주도권"
+  ]
+ },
+ {
+  "file": "MDMP",
+  "ko": "작전계획수립과정",
+  "aliases": [
+   "MDMP",
+   "military decision-making process",
+   "작전계획수립과정"
+  ]
+ },
+ {
+  "file": "Mission Statement",
+  "ko": "임무 진술",
+  "aliases": [
+   "mission statement",
+   "mission",
+   "임무",
+   "임무 진술"
+  ]
+ },
+ {
+  "file": "Multidomain Operations",
+  "ko": "다영역작전",
+  "aliases": [
+   "MDO",
+   "multidomain operations",
+   "multi-domain operations",
+   "다영역작전",
+   "다영역 통합작전"
+  ]
+ },
+ {
+  "file": "Offense",
+  "ko": "공세(공격작전)",
+  "aliases": [
+   "offense",
+   "offensive operation",
+   "공세",
+   "공격작전"
+  ]
+ },
+ {
+  "file": "Operation",
+  "ko": "작전",
+  "aliases": [
+   "operation",
+   "작전"
+  ]
+ },
+ {
+  "file": "Operational Art",
+  "ko": "작전술",
+  "aliases": [
+   "operational art",
+   "작전술"
+  ]
+ },
+ {
+  "file": "Operational Design",
+  "ko": "작전구상(operational design)",
+  "aliases": [
+   "operational design",
+   "작전구상",
+   "작전설계"
+  ]
+ },
+ {
+  "file": "Operational Framework",
+  "ko": "작전의 틀",
+  "aliases": [
+   "operational framework",
+   "작전의 틀"
+  ]
+ },
+ {
+  "file": "Operational Level of Warfare",
+  "ko": "작전적 수준",
+  "aliases": [
+   "operational level of warfare",
+   "levels of warfare",
+   "작전적 수준",
+   "전쟁의 수준"
+  ]
+ },
+ {
+  "file": "Plans Cell",
+  "ko": "미래계획(Plans·FUPLN)",
+  "aliases": [
+   "plans cell",
+   "FUPLN",
+   "미래계획",
+   "계획실"
+  ]
+ },
+ {
+  "file": "Risk Management",
+  "ko": "위험관리",
+  "aliases": [
+   "risk management",
+   "RM",
+   "위험관리"
+  ]
+ },
+ {
+  "file": "Strategic Art",
+  "ko": "전략술",
+  "aliases": [
+   "strategic art",
+   "전략술"
+  ]
+ },
+ {
+  "file": "Tactical Action",
+  "ko": "전술행동",
+  "aliases": [
+   "tactical action",
+   "tactical actions",
+   "전술행동"
+  ]
+ },
+ {
+  "file": "Tactics",
+  "ko": "전술",
+  "aliases": [
+   "tactics",
+   "전술"
+  ]
+ },
+ {
+  "file": "Task",
+  "ko": "과업",
+  "aliases": [
+   "task",
+   "과업"
+  ]
+ },
+ {
+  "file": "Task Organization",
+  "ko": "과업편성(전투편성)",
+  "aliases": [
+   "task organization",
+   "task-organizing",
+   "과업편성",
+   "전투편성"
+  ]
+ },
+ {
+  "file": "Unit",
+  "ko": "부대(unit)",
+  "aliases": [
+   "unit",
+   "부대"
+  ]
+ }
+]

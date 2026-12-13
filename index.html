@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교범 서고 · BARD</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2329;--sub:#5f6b76;--line:#e2dfd7;--acc:#3c5a3e;--acc2:#e9efe6}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.3px}
+header small{opacity:.75}
+nav{display:flex;gap:6px;margin-left:auto}
+nav button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;padding:6px 14px;border-radius:16px;font-size:14px;cursor:pointer}
+nav button.on{background:#fff;color:var(--acc);font-weight:700}
+.wrap{display:flex;height:calc(100vh - 58px)}
+aside{width:360px;min-width:300px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg)}
+.tools{padding:12px;border-bottom:1px solid var(--line)}
+.tools input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12px;padding:4px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.list{overflow:auto;flex:1;padding:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;cursor:pointer}
+.item:hover,.item.on{border-color:var(--acc);background:var(--acc2)}
+.item b{font-size:14px}.item div{font-size:13px;color:var(--sub);margin-top:2px}
+.tag{font-size:11px;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:0 6px;margin-left:6px}
+main{flex:1;overflow:auto;background:#fff;position:relative}
+main iframe{width:100%;height:100%;border:0}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;font-size:14px;z-index:2}
+.bar a{color:var(--acc);text-decoration:none;font-weight:600;margin-left:auto}
+.empty{color:var(--sub);padding:40px;text-align:center;line-height:1.8}
+article{max-width:860px;margin:0 auto;padding:24px 28px 60px;line-height:1.7;font-size:15px}
+article h1{font-size:24px;border-bottom:2px solid var(--acc);padding-bottom:6px}
+article h2{font-size:18px;color:var(--acc);margin-top:28px}
+article blockquote{margin:4px 0 10px;padding:6px 12px;background:#f7f7f3;border-left:3px solid var(--acc);font-family:Georgia,serif;font-size:14.5px}
+article a{color:#2b5ea7}
+article hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+@media (max-width:760px){.wrap{flex-direction:column;height:auto}aside{width:100%;min-width:0;max-height:none;border-right:0}main{min-height:70vh}main iframe{height:80vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>교범 서고 <small>· BARD</small></h1>
+  <nav><button id="tabM" class="on">교범</button><button id="tabT">용어사전</button></nav>
+</header>
+<div class="wrap">
+  <aside>
+    <div class="tools">
+      <input id="q" placeholder="검색 (교범 번호·제목 / 용어·한글명)">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <main id="view"><div class="empty">왼쪽에서 교범이나 용어를 고르세요.<br>PDF는 MILMAN Supabase 저장소(manuals)에서 바로 열립니다.</div></main>
+</div>
+<script>
+const BASE='https://lsvsoleegbkoyfkelnay.supabase.co/storage/v1/object/public/manuals';
+const MANUALS=[{"id": "adp-1", "number": "ADP 1", "title": "The Army", "category": "기본", "desc": "미 육군 기본 교범"}, {"id": "adp-1-01", "number": "ADP 1-01", "title": "Doctrine Primer", "category": "기본", "desc": "미 육군 교리 입문서"}, {"id": "adp-2-0", "number": "ADP 2-0", "title": "Intelligence", "category": "정보", "desc": "미 육군 정보 교범"}, {"id": "adp-3-0", "number": "ADP 3-0", "title": "Operations", "category": "작전", "desc": "미 육군 작전 기본 교범"}, {"id": "adp-3-05", "number": "ADP 3-05", "title": "Army Special Operations", "category": "특수작전", "desc": "미 육군 특수작전 교범"}, {"id": "adp-3-07", "number": "ADP 3-07", "title": "Stability", "category": "작전", "desc": "안정화 작전 교범"}, {"id": "adp-3-13", "number": "ADP 3-13", "title": "Information", "category": "정보", "desc": "정보 작전 교범"}, {"id": "adp-3-19", "number": "ADP 3-19", "title": "Fires", "category": "화력", "desc": "화력 운용 교범"}, {"id": "adp-3-28", "number": "ADP 3-28", "title": "Defense Support of Civil Authorities", "category": "작전", "desc": "민간기관 지원 교범"}, {"id": "adp-3-37", "number": "ADP 3-37", "title": "Protection", "category": "작전", "desc": "부대보호 교범"}, {"id": "adp-3-90", "number": "ADP 3-90", "title": "Offense and Defense", "category": "작전", "desc": "공격 및 방어 작전 교범"}, {"id": "adp-5-0", "number": "ADP 5-0", "title": "The Operations Process", "category": "작전", "desc": "작전 프로세스 교범"}, {"id": "adp-6-0", "number": "ADP 6-0", "title": "Mission Command", "category": "지휘", "desc": "임무형 지휘 교범"}, {"id": "fm-1", "number": "FM 1", "title": "The Army: A Primer to Our Profession of Arms", "category": "기본", "desc": "미 육군 전문직 입문서"}, {"id": "fm-1-02-1", "number": "FM 1-02.1", "title": "Operational Terms", "category": "기본", "desc": "작전 용어 교범"}, {"id": "fm-1-02-2", "number": "FM 1-02.2", "title": "Military Symbols", "category": "기본", "desc": "군사 도식 교범"}, {"id": "fm-2-0", "number": "FM 2-0", "title": "Intelligence", "category": "정보", "desc": "정보 작전 교범"}, {"id": "fm-2-22-3", "number": "FM 2-22.3", "title": "Human Intelligence Collector Operations", "category": "정보", "desc": "인간정보 수집 작전 교범"}, {"id": "fm-3-0", "number": "FM 3-0", "title": "Operations", "category": "작전", "desc": "미 육군 작전 교범"}, {"id": "fm-3-01", "number": "FM 3-01", "title": "U.S. Army Air and Missile Defense", "category": "방공", "desc": "대공 및 미사일 방어 교범"}, {"id": "fm-3-01-44", "number": "FM 3-01.44", "title": "Short-Range Air Defense Operations", "category": "방공", "desc": "단거리 방공 작전 교범"}, {"id": "fm-3-04", "number": "FM 3-04", "title": "Army Aviation", "category": "항공", "desc": "육군 항공 교범"}, {"id": "fm-3-05", "number": "FM 3-05", "title": "Army Special Operations", "category": "특수작전", "desc": "특수작전 교범"}, {"id": "fm-3-07", "number": "FM 3-07", "title": "Stability", "category": "작전", "desc": "안정화 작전 교범"}, {"id": "fm-3-90", "number": "FM 3-90", "title": "Tactics", "category": "작전", "desc": "전술 교범"}, {"id": "fm-3-96", "number": "FM 3-96", "title": "Brigade Combat Team", "category": "작전", "desc": "여단전투단 교범"}, {"id": "fm-5-0", "number": "FM 5-0", "title": "Planning and Orders Production", "category": "작전", "desc": "계획 및 명령 생산 교범"}, {"id": "fm-6-0", "number": "FM 6-0", "title": "Commander and Staff Organization", "category": "지휘", "desc": "지휘관 및 참모 조직 교범"}];
+// 옵시디언 볼트의 PDF 파일명 → 서고 교범 id
+const PDFMAP={'날짜_검토_교범_ADP30Operations_v01.pdf':'adp-3-0','날짜_검토_교범_FM30Operations_v01.pdf':'fm-3-0','날짜_검토_교범_FM50PlanningandOrdersProduction_v01.pdf':'fm-5-0'};
+let TERMS=[],mode='m',cat='전체';
+const $=id=>document.getElementById(id);
+fetch('lexicon/index.json').then(r=>r.json()).then(j=>{TERMS=j;render();route()});
+function cats(){return ['전체',...new Set(MANUALS.map(m=>m.category))]}
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  $('tabM').classList.toggle('on',mode==='m');$('tabT').classList.toggle('on',mode==='t');
+  if(mode==='m'){
+    $('chips').innerHTML=cats().map(c=>`<span class="chip ${c===cat?'on':''}" data-c="${c}">${c}</span>`).join('');
+    const rows=MANUALS.filter(m=>(cat==='전체'||m.category===cat)&&(!q||(m.number+' '+m.title+' '+m.desc).toLowerCase().includes(q)));
+    $('list').innerHTML=rows.map(m=>`<div class="item" data-m="${m.id}"><b>${m.number}</b><span class="tag">${m.category}</span><div>${m.title} · ${m.desc}</div></div>`).join('')||'<div class="empty">결과 없음</div>';
+  }else{
+    $('chips').innerHTML='';
+    const rows=TERMS.filter(t=>!q||(t.file+' '+t.ko+' '+t.aliases.join(' ')).toLowerCase().includes(q));
+    $('list').innerHTML=rows.map(t=>`<div class="item" data-t="${t.file}"><b>${t.file}</b><div>${t.ko}</div></div>`).join('')||'<div class="empty">결과 없음</div>';
+  }
+}
+function openManual(id){
+  const m=MANUALS.find(x=>x.id===id);if(!m)return;
+  const url=`${BASE}/${m.id}.pdf`;
+  $('view').innerHTML=`<div class="bar"><b>${m.number}</b> ${m.title}<a href="${url}" target="_blank" rel="noopener">새 탭에서 열기 ↗</a></div><iframe src="${url}"></iframe>`;
+  mark('m',id);
+}
+function openTerm(f){
+  fetch('lexicon/'+encodeURIComponent(f)+'.md').then(r=>r.text()).then(s=>{
+    s=s.replace(/^---[\s\S]*?---\s*/,'');
+    s=s.replace(/\[\[([^\]]+)\]\]/g,(a,n)=>PDFMAP[n]?`[📄 ${n}](#m/${PDFMAP[n]})`:(TERMS.find(t=>t.file===n)?`[${n}](#t/${encodeURIComponent(n)})`:n));
+    s=s.replace(/(https?:\/\/[^\s)]+)/g,'<$1>');
+    $('view').innerHTML='<article>'+marked.parse(s)+'</article>';
+    $('view').querySelectorAll('article a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+    $('view').scrollTop=0;mark('t',f);
+  });
+}
+function mark(k,v){document.querySelectorAll('.item').forEach(e=>e.classList.toggle('on',e.dataset[k]===v))}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith('m/')){if(mode!=='m'){mode='m';render()}openManual(h.slice(2))}
+  else if(h.startsWith('t/')){if(mode!=='t'){mode='t';render()}openTerm(h.slice(2))}
+}
+window.addEventListener('hashchange',route);
+$('list').addEventListener('click',e=>{const it=e.target.closest('.item');if(!it)return;location.hash=it.dataset.m?'m/'+it.dataset.m:'t/'+encodeURIComponent(it.dataset.t)});
+$('chips').addEventListener('click',e=>{const c=e.target.dataset.c;if(c){cat=c;render()}});
+$('q').addEventListener('input',render);
+$('tabM').onclick=()=>{mode='m';render()};$('tabT').onclick=()=>{mode='t';render()};
+</script>
+</body>
+</html>
